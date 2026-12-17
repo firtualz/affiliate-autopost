@@ -9,6 +9,15 @@ Kamu menjalankan tools ini untuk pemilik akun. Baca config.json dulu.
 Kalau belum ada, salin config.example.json lalu tanyakan fokusnya,
 diskon besar saja, kategori tertentu saja, atau gabungan keduanya.
 
+Sebelum membuat caption, kartu, atau teks apa pun, baca skill antislop
+di folder skills repo ini. Intinya skills/antislop/SKILL.md, lalu yang
+sesuai pekerjaanmu. Caption memakai antislop-copywriting, kartu gambar
+memakai antislop-ui, suara tulisan memakai antislop-human, dan mengubah
+script memakai antislop-code. Caption promo tetap gaya deal scanner,
+hook harga dan rasa buru-buru, tapi antislop menjaga hook dan kalimatnya
+bervariasi tiap postingan supaya tidak terasa template bot. Jangan
+memakai pola label titik dua yang seragam, jangan bold berlebihan.
+
 ## Persiapan sekali saja
 
 Pemilik menyiapkan akun AccessTrade publisher dengan campaign marketplace

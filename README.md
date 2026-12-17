@@ -60,7 +60,10 @@ diupload.
 Cara paling gampang, serahkan ke Muse. Minta Muse membaca SKILL.md di
 folder ini lalu menjalankan workflow hariannya sesuai jadwal di config.
 Muse yang mencari produk, generate link, membuat kartu dan caption,
-posting, mencatat log, dan melaporkan hasilnya ke kamu.
+posting, mencatat log, dan melaporkan hasilnya ke kamu. Skill antislop
+ikut disertakan di folder skills, dan SKILL.md mewajibkan agen
+membacanya sebelum membuat caption, kartu, dan teks apa pun supaya
+hasilnya tidak terasa template bot.
 
 Kalau mau menjalankan potongannya sendiri, tiap file bisa dipanggil
 langsung. Contoh membuat kartu dan caption dari satu produk.
