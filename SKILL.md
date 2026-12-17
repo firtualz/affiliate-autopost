@@ -32,8 +32,12 @@ python3 buffer_post.py saluran
 2. Cek log.jsonl. Lewati produk yang sudah pernah diposting dalam batas
    hari di config. Satu produk tidak boleh tayang berulang.
 3. Ambil nama produk, harga asli, harga diskon, dan foto produknya.
-   Simpan foto ke folder output. Kalau foto menolak diunduh, ambil lewat
-   browser dari halaman produk, atau ganti produk lain.
+   Simpan foto ke folder output. Kalau foto menolak diunduh, akali
+   gambarnya. Ambil tangkapan layar produk lewat browser, buat gambar
+   produk sendiri memakai kemampuan gambar agen yang menjalankan tools
+   ini, Muse atau agen lain milik pembeli, atau ganti produk lain.
+   Gambar buatan agen harus tetap menunjukkan produk yang sama dengan
+   yang dijual, jangan sampai pembeli merasa tertipu saat membuka link.
 4. Masuk dashboard AccessTrade, buka custom link generator, pilih
    campaign marketplace yang sesuai, masukkan link produk, generate link
    afiliasinya. Jangan memakai link marketplace mentah di postingan.
