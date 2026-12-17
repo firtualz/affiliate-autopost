@@ -13,6 +13,11 @@ Fokusnya bisa diatur. Mau hanya diskon besar saja bisa, mau kategori
 barang tertentu saja bisa, digabung juga bisa, misalnya kategori dapur
 dengan diskon minimal 40 persen.
 
+Semua yang dipakai tools ini gratis. Tools-nya gratis, akun AccessTrade
+gratis, Buffer paket gratis cukup, bot Telegram gratis, dan API yang
+dipakai semuanya gratis, tidak ada biaya langganan atau kunci API
+berbayar yang perlu kamu beli untuk menjalankannya.
+
 ## Yang perlu disiapkan
 
 Kamu perlu akun AccessTrade publisher dengan campaign marketplace yang
