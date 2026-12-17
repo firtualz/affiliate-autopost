@@ -95,3 +95,11 @@ Harga dan diskon selalu diambil dari halaman produk saat itu juga, jangan
 mengarang harga coret. Produk yang sama tidak diposting berulang, log-nya
 di log.jsonl. Buffer tidak bisa menghapus postingan yang sudah terkirim
 ke X, jadi periksa kartu dan caption sebelum posting.
+
+## Donasi
+
+Tools ini gratis. Kalau terbantu dan mau traktir kopi, boleh kirim ke
+alamat EVM ini, jaringan Ethereum, Base, BSC, Arbitrum, Polygon, atau
+Optimism.
+
+0x3d4F6e2eb1CFCBC91Bc9C9f59AB6c6f6cDB51A98
