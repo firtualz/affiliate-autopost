@@ -3,8 +3,11 @@
 Tools ini membantu Muse memposting produk diskon dari marketplace ke X,
 Threads, dan Telegram setiap hari. Produk diambil dari web marketplace
 aslinya, link afiliasinya digenerate di AccessTrade, lalu Muse meracik
-kartu gambar berisi foto produk, badge diskon, harga asli dicoret, dan
-harga diskon. Caption-nya singkat, satu produk satu postingan.
+kartu gambar gaya deal scanner. Latar gradasi berani, judul hook harga
+besar, kotak putih berisi foto produk asli, nama, harga asli dicoret,
+harga diskon merah, badge persen kuning miring, baris urgensi, dan
+tombol gambar COBA SEKARANG. Caption-nya singkat, satu produk satu
+postingan.
 
 Fokusnya bisa diatur. Mau hanya diskon besar saja bisa, mau kategori
 barang tertentu saja bisa, digabung juga bisa, misalnya kategori dapur
@@ -67,6 +70,17 @@ python3 kartu.py --foto produk.jpg --nama "Tumbler stainless 900 ml" \
   --harga-asli 105000 --harga-diskon 60000 --keluaran kartu.jpg --gaya 0
 python3 caption.py --nama "Tumbler stainless 900 ml" --harga-asli 105000 \
   --harga-diskon 60000 --link https://atid.me/go/contoh --variasi 0
+```
+
+Judul hook dan baris urgensi kartu bisa diganti sendiri. Tanpa diatur,
+hook-nya nama produk dan harga diskon dengan tanda tanya, lalu baris
+kedua Iya, beneran.
+
+```
+python3 kartu.py --foto produk.jpg --nama "Sepatu lari" \
+  --harga-asli 500000 --harga-diskon 199000 --keluaran kartu.jpg \
+  --hook "Sepatu lari Rp199.000?" --hook2 "Iya, beneran." \
+  --urgensi "Telat buka, harganya bisa keburu balik normal"
 ```
 
 Postingnya lewat buffer_post.py untuk X dan Threads, telegram_post.py

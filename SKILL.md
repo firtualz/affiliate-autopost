@@ -41,9 +41,15 @@ python3 buffer_post.py saluran
 4. Masuk dashboard AccessTrade, buka custom link generator, pilih
    campaign marketplace yang sesuai, masukkan link produk, generate link
    afiliasinya. Jangan memakai link marketplace mentah di postingan.
-5. Buat kartu gambar. Putar gaya 0 sampai 3 tiap postingan supaya tidak
-   monoton, dan lihat hasilnya sebelum posting. Teks tidak boleh keluar
-   kartu, harga harus terbaca jelas.
+5. Buat kartu gambar gaya deal scanner. Latar gradasi berani, judul hook
+   harga besar, kotak putih berisi foto produk asli, nama, harga coret,
+   harga diskon merah, badge persen kuning miring, baris urgensi, dan
+   tombol gambar COBA SEKARANG di kaki kartu. Tombol di kartu hanya
+   gambar, tombol link aslinya tetap dari Telegram atau caption. Putar
+   gaya 0 sampai 3 tiap postingan supaya tidak monoton, dan lihat
+   hasilnya sebelum posting. Teks tidak boleh keluar kartu, harga harus
+   terbaca jelas. Hook dan urgensi bisa diganti lewat --hook, --hook2,
+   dan --urgensi, bawaannya sudah dibuat otomatis dari nama dan harga.
 
 ```
 python3 kartu.py --foto output/produk.jpg --nama "Nama produk" \
