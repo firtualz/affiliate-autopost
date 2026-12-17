@@ -16,7 +16,7 @@ import urllib.request
 import uuid
 
 
-def kirim(channel, gambar, caption, link, teks_tombol="Lihat produk"):
+def kirim(channel, gambar, caption, link, teks_tombol="Coba Sekarang"):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         sys.exit("Environment TELEGRAM_BOT_TOKEN belum diisi.")
@@ -57,7 +57,7 @@ def main():
     p.add_argument("--gambar", required=True)
     p.add_argument("--caption", required=True)
     p.add_argument("--link", required=True, help="link afiliasi untuk tombol")
-    p.add_argument("--tombol", default="Lihat produk")
+    p.add_argument("--tombol", default="Coba Sekarang")
     a = p.parse_args()
     kirim(a.channel, a.gambar, a.caption, a.link, a.tombol)
 
