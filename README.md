@@ -16,7 +16,9 @@ Kamu perlu akun AccessTrade publisher dengan campaign marketplace yang
 aktif, akun Buffer yang terhubung ke X dan Threads, dan bot Telegram yang
 jadi admin channel tujuan. Buffer paket gratis cukup, dua slot untuk X
 dan Threads. Telegram tidak didukung Buffer, jadi jalurnya lewat bot
-sendiri dengan tombol link di bawah foto.
+sendiri dengan tombol link di bawah foto. Belum punya akun Buffer,
+daftar lewat https://buffer.com/join/b4fef6d304b526945c1cceffa885dd257271da092c38bfea3ae873e1d6d9a1d9
+supaya dapat masa coba paket berbayar yang lebih panjang.
 
 Komisi lewat AccessTrade lebih kecil daripada afiliasi langsung di
 marketplace, karena ada perantara yang mengambil bagian. Yang kamu dapat
