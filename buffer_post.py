@@ -15,9 +15,9 @@ BUFFER_API_KEY=... python3 buffer_post.py antre CHANNEL_ID --teks "..." \
 import argparse
 import base64
 import json
-import mimetypes
 import os
 import sys
+import urllib.error
 import urllib.request
 
 API = "https://api.buffer.com"
@@ -37,8 +37,14 @@ def gql(query, variables=None):
         "Content-Type": "application/json",
         "Authorization": "Bearer " + api_key(),
     })
-    with urllib.request.urlopen(req, timeout=60) as r:
-        hasil = json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            hasil = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Buffer menolak permintaan, HTTP {e.code}. "
+                 "Cek API key dan scope-nya.")
+    except urllib.error.URLError as e:
+        sys.exit(f"Tidak bisa menghubungi Buffer: {e.reason}")
     if hasil.get("errors"):
         sys.exit("Buffer menolak permintaan. " + json.dumps(hasil["errors"]))
     return hasil["data"]
@@ -63,6 +69,8 @@ def daftar_saluran():
 
 def upload_gambar(jalur):
     """Upload satu gambar ke uploads.buffer.com, kembalikan asset id."""
+    if not os.path.isfile(jalur):
+        sys.exit(f"Gambar tidak ditemukan: {jalur}")
     with open(jalur, "rb") as f:
         isi = f.read()
     nama = os.path.basename(jalur)
@@ -76,8 +84,14 @@ def upload_gambar(jalur):
         "Upload-Metadata": metadata,
         "Tus-Resumable": "1.0.0",
     })
-    with urllib.request.urlopen(req, timeout=120) as r:
-        badan = r.read().decode().strip()
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            badan = r.read().decode().strip()
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Upload gambar ditolak Buffer, HTTP {e.code}. "
+                 "Cek scope assets write pada API key.")
+    except urllib.error.URLError as e:
+        sys.exit(f"Tidak bisa menghubungi Buffer: {e.reason}")
     if badan:
         data = json.loads(badan)
         if data.get("id"):

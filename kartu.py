@@ -16,8 +16,9 @@ python3 kartu.py --foto produk.jpg --nama "Sepatu lari" \
   --urgensi "Telat buka, harganya bisa keburu balik normal"
 """
 import argparse
+import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 LEBAR, TINGGI = 1200, 1350
 
@@ -77,8 +78,27 @@ def latar_gradasi(warna):
     return kartu
 
 
+def potong_kata(d, kata, huruf, lebar_maks):
+    """Pecah kata yang lebih lebar dari baris jadi potongan yang muat."""
+    potongan, kini = [], ""
+    for huruf_kata in kata:
+        if kini and d.textlength(kini + huruf_kata, font=huruf) > lebar_maks:
+            potongan.append(kini)
+            kini = huruf_kata
+        else:
+            kini += huruf_kata
+    if kini:
+        potongan.append(kini)
+    return potongan
+
+
 def bungkus_teks(d, teks, huruf, lebar_maks, maks_baris=2):
-    kata = teks.split()
+    kata = []
+    for k in teks.split():
+        if d.textlength(k, font=huruf) > lebar_maks:
+            kata.extend(potong_kata(d, k, huruf, lebar_maks))
+        else:
+            kata.append(k)
     baris, kini = [], ""
     for k in kata:
         calon = (kini + " " + k).strip()
@@ -111,7 +131,8 @@ def huruf_pas(d, teks, ukuran_awal, lebar_maks, bold=True, maks_baris=2,
 
 def pasang_foto(kartu, jalur_foto, kotak, radius=28):
     x0, y0, x1, y1 = kotak
-    foto = Image.open(jalur_foto).convert("RGB")
+    foto = ImageOps.exif_transpose(Image.open(jalur_foto)).convert("RGB")
+    foto.thumbnail((1600, 1600), Image.LANCZOS)
     skala = max((x1 - x0) / foto.width, (y1 - y0) / foto.height)
     ukuran = (round(foto.width * skala), round(foto.height * skala))
     foto = foto.resize(ukuran, Image.LANCZOS)
@@ -182,7 +203,8 @@ def buat_kartu(jalur_foto, nama, harga_asli, harga_diskon, keluaran,
     ty = max(ty + 18, kotak_y0 + 268)
     if persen > 0:
         teks_asli = rupiah(harga_asli)
-        huruf_asli = font(44)
+        huruf_asli, _ = huruf_pas(d, teks_asli, 44, teks_lebar,
+                                  maks_baris=1, ukuran_min=28)
         d.text((teks_x, ty), teks_asli, font=huruf_asli, fill=ABU)
         lebar_asli = d.textlength(teks_asli, font=huruf_asli)
         d.line([teks_x - 4, ty + 28, teks_x + lebar_asli + 4, ty + 28],
@@ -240,8 +262,19 @@ def main():
     p.add_argument("--hook2", help="judul baris kedua, bawaan Iya, beneran.")
     p.add_argument("--urgensi", help="baris urgensi di bawah kotak produk")
     a = p.parse_args()
-    hasil = buat_kartu(a.foto, a.nama, a.harga_asli, a.harga_diskon,
-                       a.keluaran, a.gaya, a.hook, a.hook2, a.urgensi)
+    if a.harga_asli <= 0 or a.harga_diskon < 0:
+        sys.exit("Harga harus positif. Harga asli tidak boleh nol, "
+                 "harga diskon tidak boleh negatif.")
+    if a.harga_diskon > a.harga_asli:
+        sys.exit("Harga diskon lebih besar dari harga asli. "
+                 "Cek lagi harga di halaman produk.")
+    try:
+        hasil = buat_kartu(a.foto, a.nama, a.harga_asli, a.harga_diskon,
+                           a.keluaran, a.gaya, a.hook, a.hook2, a.urgensi)
+    except FileNotFoundError:
+        sys.exit(f"Foto tidak ditemukan: {a.foto}")
+    except OSError as e:
+        sys.exit(f"Foto atau keluaran tidak bisa dibaca atau ditulis: {e}")
     print(hasil)
 
 

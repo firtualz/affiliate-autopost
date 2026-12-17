@@ -17,7 +17,7 @@ diubah kapan saja.
 
 Sesudah itu BotFather minta username bot. Username harus unik, hanya
 huruf, angka, dan garis bawah, dan wajib berakhiran bot, misalnya
-promodiskonharian_bot. Kalau ditolak karena sudah dipakai orang, coba
+promodiskon_bot. Kalau ditolak karena sudah dipakai orang, coba
 variasi lain sampai diterima.
 
 BotFather membalas dengan token, deretan angka dan huruf panjang. Token
@@ -65,7 +65,7 @@ secukupnya membuat kerusakan kecil kalau token sampai bocor.
 ## Ambil chat id channel
 
 Untuk channel publik, chat id-nya cukup username channel dengan awalan
-@, misalnya @promodiskonharian. Itu yang diisi ke config dan dipakai
+@, misalnya @namachannel. Itu yang diisi ke config dan dipakai
 perintah posting.
 
 Kalau mau memastikan bot sudah bisa melihat channel, panggil getChat

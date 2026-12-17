@@ -1,1 +1,35 @@
-{"aturan":{"harga_maksimum":500000,"jangan_ulang_produk_hari":14},"fokus":{"catatan":"Kosongkan kategori kalau hanya mengejar diskon besar. Isi keduanya kalau mau kategori tertentu dengan diskon minimum.","diskon_minimum_persen":40,"kategori":["dapur","rumah tangga"]},"jadwal":{"jam":["09:00","13:00","19:30"],"posting_per_hari":3,"zona_waktu":"Asia/Jakarta"},"marketplace":["shopee","lazada","tokopedia","blibli","tiktok shop"],"saluran":{"telegram_channel":"@namachannel","threads_channel_id":"isi dari perintah saluran di buffer_post.py","x_channel_id":"isi dari perintah saluran di buffer_post.py"}}
+{
+  "aturan": {
+    "harga_maksimum": 500000,
+    "jangan_ulang_produk_hari": 14
+  },
+  "fokus": {
+    "catatan": "Kosongkan kategori kalau hanya mengejar diskon besar. Isi keduanya kalau mau kategori tertentu dengan diskon minimum.",
+    "diskon_minimum_persen": 40,
+    "kategori": [
+      "dapur",
+      "rumah tangga"
+    ]
+  },
+  "jadwal": {
+    "jam": [
+      "09:00",
+      "13:00",
+      "19:30"
+    ],
+    "posting_per_hari": 3,
+    "zona_waktu": "Asia/Jakarta"
+  },
+  "marketplace": [
+    "shopee",
+    "lazada",
+    "tokopedia",
+    "blibli",
+    "tiktok shop"
+  ],
+  "saluran": {
+    "telegram_channel": "@namachannel",
+    "threads_channel_id": "isi dari perintah saluran di buffer_post.py",
+    "x_channel_id": "isi dari perintah saluran di buffer_post.py"
+  }
+}

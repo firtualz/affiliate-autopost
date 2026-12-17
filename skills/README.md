@@ -1,9 +1,8 @@
 # Skill antislop di repo ini
 
 Lima skill antislop ikut disertakan supaya caption, kartu, dan teks
-tools ini tidak terasa hasil template bot. Agen yang menjalankan tools
-wajib membacanya sebelum membuat teks atau gambar apa pun, pemetaannya
-ada di SKILL.md utama repo ini.
+tools ini tidak terasa hasil template bot. Pemakaiannya terserah
+pemilik akun, pemetaannya ada di SKILL.md utama repo ini.
 
 Isinya antislop sebagai inti, antislop-copywriting untuk caption,
 antislop-ui untuk kartu gambar, antislop-human untuk suara tulisan,
