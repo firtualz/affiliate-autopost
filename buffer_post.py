@@ -66,7 +66,7 @@ def upload_gambar(jalur):
     with open(jalur, "rb") as f:
         isi = f.read()
     nama = os.path.basename(jalur)
-    metadata = ", ".join(
+    metadata = ",".join(
         f"{k} {base64.b64encode(v.encode()).decode()}"
         for k, v in [("filename", nama), ("organizationId", organisasi_id())])
     req = urllib.request.Request(UPLOAD, data=isi, method="POST", headers={
