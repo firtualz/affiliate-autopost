@@ -1,0 +1,9 @@
+config.json
+.env
+*.key
+*token*
+*secret*
+output/
+log.jsonl
+__pycache__/
+*.pyc

@@ -1,7 +1,6 @@
 # Workflow Tools Auto-Post Affiliate AccessTrade
 
-Status per 2026-12-17. Contoh workflow sudah terbukti jalan satu kali.
-Tools-nya belum dibangun. Repo GitHub privat dulu saat mulai dibangun.
+Contoh workflow sudah terbukti jalan satu kali.
 Pembeli diarahkan memakai Muse untuk menjalankan tools ini.
 
 ## Inti alur
@@ -18,7 +17,6 @@ Pembeli diarahkan memakai Muse untuk menjalankan tools ini.
    dengan diskon minimal sekian persen. Ambang diskon dan kategori
    diatur sekali di awal, sesudah itu Muse menyaring sendiri.
 4. Muse generate link afiliasi lewat custom link generator AccessTrade.
-   Contoh yang sudah jadi atid.me/go/JZn15IwU untuk tumbler Lazada.
 5. Muse meracik kartu gambar produk.
    Foto produk besar, badge persen diskon, nama produk,
    harga asli dicoret, harga diskon besar dan jelas.
@@ -37,14 +35,6 @@ X, Threads, dan Telegram. Tiga itu saja.
 Buffer gratis cukup untuk X dan Threads,
 slot ketiganya bebas untuk saluran lain pilihan pembeli.
 
-## Yang sudah terbukti 2026-12-17
-
-Akun AccessTrade Firt aktif, media promodiskonharian,
-lima campaign terafiliasi Lazada, Blibli, Tokopedia, TikTok Shop, Shopee.
-Product feed API ada di dokumentasi resmi.
-Custom link generator jalan, link contoh terbentuk.
-Posting ke X lewat Buffer terkirim.
-
 ## Kendala yang sudah diketahui
 
 Buffer tidak bisa menghapus postingan yang sudah terkirim ke X.
@@ -55,11 +45,3 @@ product feed API AccessTrade jadi cadangan.
 Komisi AccessTrade lebih kecil daripada afiliasi langsung marketplace.
 Nilai jualnya kemudahan, satu akun membuka banyak marketplace.
 Payout minimum Rp100.000 sebulan sesudah komisi disetujui.
-
-## Yang belum dikerjakan
-
-Tools belum dibangun, repo privat belum dibuat.
-Akses product feed API perlu kunci dari dashboard pembeli.
-Template kartu perlu beberapa variasi supaya tidak monoton.
-Panduan pembeli memakai Muse belum ditulis.
-Harga jual dan cara distribusi belum diputuskan.

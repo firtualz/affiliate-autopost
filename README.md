@@ -1,1 +1,75 @@
-# affiliate-autopost
+# Auto-post affiliate AccessTrade
+
+Tools ini membantu Muse memposting produk diskon dari marketplace ke X,
+Threads, dan Telegram setiap hari. Produk diambil dari web marketplace
+aslinya, link afiliasinya digenerate di AccessTrade, lalu Muse meracik
+kartu gambar berisi foto produk, badge diskon, harga asli dicoret, dan
+harga diskon. Caption-nya singkat, satu produk satu postingan.
+
+Fokusnya bisa diatur. Mau hanya diskon besar saja bisa, mau kategori
+barang tertentu saja bisa, digabung juga bisa, misalnya kategori dapur
+dengan diskon minimal 40 persen.
+
+## Yang perlu disiapkan
+
+Kamu perlu akun AccessTrade publisher dengan campaign marketplace yang
+aktif, akun Buffer yang terhubung ke X dan Threads, dan bot Telegram yang
+jadi admin channel tujuan. Buffer paket gratis cukup, dua slot untuk X
+dan Threads. Telegram tidak didukung Buffer, jadi jalurnya lewat bot
+sendiri dengan tombol link di bawah foto.
+
+Komisi lewat AccessTrade lebih kecil daripada afiliasi langsung di
+marketplace, karena ada perantara yang mengambil bagian. Yang kamu dapat
+sebagai gantinya kemudahan, satu akun membuka banyak marketplace
+sekaligus tanpa daftar program afiliasi satu-satu. Payout minimum
+Rp100.000 sebulan, dibayar sesudah komisi disetujui pengiklan.
+
+## Cara pasang
+
+Tools ini hanya butuh Python 3 dan Pillow.
+
+```
+pip install Pillow
+cp config.example.json config.json
+```
+
+Isi config.json dengan fokus, saluran, dan jadwalmu. API key Buffer dan
+token bot Telegram jangan ditulis di file. Simpan sebagai environment.
+
+```
+export BUFFER_API_KEY=key_dari_pengaturan_api_buffer
+export TELEGRAM_BOT_TOKEN=token_dari_botfather
+python3 buffer_post.py saluran
+```
+
+Perintah terakhir menampilkan channel id X dan Threads untuk diisi ke
+config.json. API key Buffer perlu scope assets write supaya gambar bisa
+diupload.
+
+## Cara pakai
+
+Cara paling gampang, serahkan ke Muse. Minta Muse membaca SKILL.md di
+folder ini lalu menjalankan workflow hariannya sesuai jadwal di config.
+Muse yang mencari produk, generate link, membuat kartu dan caption,
+posting, mencatat log, dan melaporkan hasilnya ke kamu.
+
+Kalau mau menjalankan potongannya sendiri, tiap file bisa dipanggil
+langsung. Contoh membuat kartu dan caption dari satu produk.
+
+```
+python3 kartu.py --foto produk.jpg --nama "Tumbler stainless 900 ml" \
+  --harga-asli 105000 --harga-diskon 60000 --keluaran kartu.jpg --gaya 0
+python3 caption.py --nama "Tumbler stainless 900 ml" --harga-asli 105000 \
+  --harga-diskon 60000 --link https://atid.me/go/contoh --variasi 0
+```
+
+Postingnya lewat buffer_post.py untuk X dan Threads, telegram_post.py
+untuk Telegram. Detail argumennya ada di bantuan tiap perintah, jalankan
+dengan --help.
+
+## Catatan
+
+Harga dan diskon selalu diambil dari halaman produk saat itu juga, jangan
+mengarang harga coret. Produk yang sama tidak diposting berulang, log-nya
+di log.jsonl. Buffer tidak bisa menghapus postingan yang sudah terkirim
+ke X, jadi periksa kartu dan caption sebelum posting.
