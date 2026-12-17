@@ -1,6 +1,6 @@
 ---
 name: affiliate-autopost
-description: Jalankan workflow harian auto-post affiliate AccessTrade. Ambil produk diskon dari marketplace, generate link afiliasi, buat kartu gambar dan caption, posting ke X dan Threads lewat Buffer serta Telegram lewat bot, lalu catat log dan laporkan.
+description: Jalankan workflow harian auto-post affiliate jaringan afiliasi untuk Indonesia, Malaysia, Singapura, Thailand, Vietnam, dan Jepang. Ambil produk diskon dari marketplace, generate link afiliasi, buat kartu gambar dan caption, posting ke X dan Threads lewat Buffer serta Telegram lewat bot, lalu catat log dan laporkan.
 ---
 
 # Auto-post affiliate AccessTrade
