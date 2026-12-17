@@ -14,7 +14,9 @@ dengan diskon minimal 40 persen.
 
 Kamu perlu akun AccessTrade publisher dengan campaign marketplace yang
 aktif, akun Buffer yang terhubung ke X dan Threads, dan bot Telegram yang
-jadi admin channel tujuan. Buffer paket gratis cukup, dua slot untuk X
+jadi admin channel tujuan. Belum punya akun AccessTrade, daftar lewat
+https://accesstrade.co.id/publisher/register?referral_id=1y36SDrrb00nFmoQvl3y2g%3D%3D
+Buffer paket gratis cukup, dua slot untuk X
 dan Threads. Telegram tidak didukung Buffer, jadi jalurnya lewat bot
 sendiri dengan tombol link di bawah foto. Belum punya akun Buffer,
 daftar lewat https://buffer.com/join/b4fef6d304b526945c1cceffa885dd257271da092c38bfea3ae873e1d6d9a1d9
